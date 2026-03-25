@@ -1,5 +1,5 @@
 // File: UtilImage.js
-// Date: 2026-01-19
+// Date: 2026-03-25
 // Author: Gunnar Lidén
 
 // File content
@@ -143,7 +143,7 @@ class UtilImage
 
         var scale_factor = UtilImage.getFitImageToDivScaleFactor(i_image_el, i_el_div_container);
 
-        console.log("UtilImage.fitImageToContainer scale_factor= " + scale_factor.toString());
+        // console.log("UtilImage.fitImageToContainer scale_factor= " + scale_factor.toString());
 
         var input_image_width = i_image_el.naturalWidth;
     
