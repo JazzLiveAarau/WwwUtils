@@ -1,5 +1,5 @@
 // File: UtilImage.js
-// Date: 2026-03-25
+// Date: 2026-11-28
 // Author: Gunnar Lidén
 
 // File content
@@ -21,14 +21,17 @@ class UtilImage
     // horizontally and vertically
     // 1. Check input file name
     // 2. Get existing element in the div container. Call of UtilImage.getImageElement
-    // 3. Create a new Image <img> object for the input image
+    // 3. Force the browser to reload the image by adding a cache-busting parameter.
+    //    This is done by appending a unique query parameter to the image URL.
+    //    This ensures that the browser does not use a cached version of the image.
+    // 4. Create a new Image <img> object for the input image
     //    Call of new Image()
-    // 4. Define an Image.onload event function calling UtilImage.callbackAfterLoad
+    // 5. Define an Image.onload event function calling UtilImage.callbackAfterLoad
     //    The input image must be loaded before the calculation of scale factor and translations
     //    (This statement must come prior to setting the Image.src to the new image)
-    // 5. Add an Image event listener 'error' calling UtilImage.callbackImageNotFound
+    // 6. Add an Image event listener 'error' calling UtilImage.callbackImageNotFound
     //    Call of Image.addEventListener
-    // 6. Set the input image file name for the new Image
+    // 7. Set the input image file name for the new Image
     //    Call of Image.src
     //
     // Refences
@@ -50,13 +53,19 @@ class UtilImage
             return;
         }
 
+        var image_url = new URL(i_image_file_name, document.baseURI); // 20261128
+        
+        image_url.searchParams.set('_cacheBust', crypto.randomUUID()); // 20261128
+
         var el_new_image = new Image();
 
         el_new_image.onload = function () {UtilImage.callbackAfterLoad(el_new_image, el_image_in_div, i_el_div_container); };
 
         el_new_image.addEventListener('error', UtilImage.callbackImageNotFound);
 
-        el_new_image.src = i_image_file_name;
+        //QQ 20261128 el_new_image.src = i_image_file_name;
+
+        el_new_image.src = image_url.href;
 
     } // replaceImageInDivContainer
 

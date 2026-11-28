@@ -1,5 +1,5 @@
 // File: UtilServer.js
-// Date: 2025-04-19
+// Date: 2026-11-25
 // Author: Gunnar Lidén
 
 // File content
@@ -1362,7 +1362,7 @@ class UtilServer
 
 // Returns a compressed image file. 
 // Input image file is returned uncompressed for Apple Safari
-// TODO Convert to a member function in UtilServer
+// AI changed function to handle Safari separately and clean up ImageBitmap resources
 const compressImage = async (i_image_file, { quality = 1, type = file_type }) => 
 {
     console.log("compressImage Enter quality= " + quality.toString() + ' type= ' + type);
@@ -1386,37 +1386,42 @@ const compressImage = async (i_image_file, { quality = 1, type = file_type }) =>
 
     await UtilServer.appendDebugFile("compressImage Bitmap created", "CompressPhoto");
 
-    // Draw to canvas
-    const canvas = document.createElement('canvas');
-    canvas.width = imageBitmap.width;
-    canvas.height = imageBitmap.height;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(imageBitmap, 0, 0);
+    try {
+        // Draw to canvas
+        const canvas = document.createElement('canvas');
+        canvas.width = imageBitmap.width;
+        canvas.height = imageBitmap.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(imageBitmap, 0, 0);
 
-    console.log("compressImage canvas= ");
-    console.log(canvas);
+        console.log("compressImage canvas= ");
+        console.log(canvas);
 
-    await UtilServer.appendDebugFile("compressImage canvas created", "CompressPhoto");
+        await UtilServer.appendDebugFile("compressImage canvas created", "CompressPhoto");
 
-    // Turn into Blob
-    const blob = await new Promise
-    ((resolve) =>
-        canvas.toBlob(resolve, type, quality)
-    );
+        // Turn into Blob
+        const blob = await new Promise
+        ((resolve) =>
+            canvas.toBlob(resolve, type, quality)
+        );
 
-    console.log("compressImage blob= ");
-    console.log(blob);
+        console.log("compressImage blob= ");
+        console.log(blob);
 
-    await UtilServer.appendDebugFile("compressImage Blob created", "CompressPhoto");
+        await UtilServer.appendDebugFile("compressImage Blob created", "CompressPhoto");
 
-    // Turn Blob into File
-    var ret_file = new File([blob], i_image_file.name, {type: blob.type,});
+        // Turn Blob into File
+        var ret_file = new File([blob], i_image_file.name, {type: blob.type,});
 
-    console.log("compressImage Returned file= ");
-    console.log(ret_file);
+        console.log("compressImage Returned file= ");
+        console.log(ret_file);
 
-    await UtilServer.appendDebugFile("compressImage File to return created", "CompressPhoto");
+        await UtilServer.appendDebugFile("compressImage File to return created", "CompressPhoto");
 
-    return ret_file;
+        return ret_file;
+    } finally {
+        // Clean up resources to prevent memory leaks when function is called multiple times
+        imageBitmap.close(); // Release ImageBitmap resources
+    }
 };
 

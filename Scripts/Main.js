@@ -1,5 +1,5 @@
 // File: Main.js
-// Date: 2026-01-20
+// Date: 2026-11-28
 // Author: Gunnar Lidén
 
 // Inhalt
@@ -680,7 +680,7 @@ function getIdDivElementUtilEmailResults()
 // /www/JazzScripts/. This directory name is defined in file MergeFiles.php.
 function eventMergeFiles()
 {
-    var file_name = 'Utils_20260119.js';
+    var file_name = 'Utils_20261128.js';
 
     var dir_name = '../../JazzScripts/';
 
