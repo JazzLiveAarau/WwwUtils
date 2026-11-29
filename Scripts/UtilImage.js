@@ -1,5 +1,5 @@
 // File: UtilImage.js
-// Date: 2026-11-28
+// Date: 2026-11-29
 // Author: Gunnar Lidén
 
 // File content
@@ -67,6 +67,8 @@ class UtilImage
 
         el_new_image.src = image_url.href;
 
+        UtilImage.debugAppend("replaceImageInDivContainer: new image src = " + el_new_image.src);
+
     } // replaceImageInDivContainer
 
     // Error callback function for the case that the image file is missing
@@ -119,11 +121,15 @@ class UtilImage
 
             i_el_image_in_div.height = new_image_height_scaled;
 
+            UtilImage.debugAppend("callbackAfterLoad: onload width = " + new_image_width_scaled + ", height = " + new_image_height_scaled);
+
             UtilImage.centerImage(i_el_image_in_div, i_el_div_container);
 
         };
 
         i_el_image_in_div.src = i_el_new_image.src; 
+
+         UtilImage.debugAppend("callbackAfterLoad: src = " + i_el_new_image.src + ", scale factor = " + scale_factor);
 
     } // callbackAfterLoad
 
@@ -222,12 +228,16 @@ class UtilImage
             var translate_y = parseInt((div_image_container_height - image_height)/2.0);
 
             el_image.style.transform = 'translateY(' + translate_y.toString() + 'px)';
+
+            UtilImage.debugAppend("centerImage: translate_y = " + translate_y);
         }
         else
         {
             el_image.style.transform = 'none';
 
             i_el_image_in_div.style.marginTop ="2px";
+
+            UtilImage.debugAppend("centerImage: marginTop set to 2px");
         }
 
         i_el_image_in_div.style.display ="block";
@@ -266,7 +276,7 @@ class UtilImage
     } // getImageElement
 
     // Returns the scale factor that fits the input image in the input <div> container
-    // 1. Get the input <div> container width and height. Adjust size with 10
+    // 1. Get the input <div> container width and height. 
     //    Call HTML element functions offsetHeight and offsetWidth
     // 2. Get the image width and height
     //    Call of Image.naturalWidth and Image.naturalHeight
@@ -276,9 +286,13 @@ class UtilImage
     {
         var ret_scale_factor = -0.23456789;
      
+        /*QQQQ 20261129 Multiple calls make the div smalle and smaller
         var div_photo_container_height = i_el_div_container.offsetHeight - 10; // px Adjusted with 10
-    
         var div_photo_container_width = i_el_div_container.offsetWidth - 10; // py Adjusted with 10
+        QQQ*/
+        var div_photo_container_height = i_el_div_container.offsetHeight; 
+    
+        var div_photo_container_width = i_el_div_container.offsetWidth;
     
         var modal_photo_height = i_el_image.naturalHeight;
     
@@ -296,9 +310,62 @@ class UtilImage
         {
             ret_scale_factor = scale_width;
         }
+
+        UtilImage.debugAppend("getFitImageToDivScaleFactor: scale factor = " + ret_scale_factor
+            + "\nheight scale = " + scale_height + ", width scale = " + scale_width + "\n" +
+            "div height = " + div_photo_container_height + ", div width = " + div_photo_container_width + "\n" +
+            "image height = " + modal_photo_height + ", image width = " + modal_photo_width
+        );
     
         return ret_scale_factor;
     
     } // getFitImageToDivScaleFactor
+
+    // Returns the debug file name
+    static getDebugFilename()
+    {
+        return  'UtilImage';
+
+        // return  'NoDebug';
+
+    } // getDebugFilename
+
+    // Create a new debug file
+    static initDebugFile()
+    {
+        var b_execute_server = UtilServer.execApplicationOnServer();
+
+        if (!b_execute_server)
+        {
+            return;
+        }
+
+        if (UtilImage.getDebugFilename() == 'NoDebug')
+        {
+            return;
+        }
+
+        UtilServer.initDebugFile(UtilImage.getDebugFilename());
+
+    } // initDebugFile
+
+    // Append to debug file
+    static debugAppend(i_msg_str)
+    {
+        var b_execute_server = UtilServer.execApplicationOnServer();
+
+        if (!b_execute_server)
+        {
+            return;
+        }
+        
+        if (UtilImage.getDebugFilename() == 'NoDebug')
+        {
+            return;
+        }
+
+        UtilServer.appendDebugFile(i_msg_str, UtilImage.getDebugFilename());
+
+    } // debugAppend
 
 } // UtilImage
