@@ -1,5 +1,5 @@
 // File: UtilServer.js
-// Date: 2026-11-25
+// Date: 2026-12-27
 // Author: Gunnar Lidén
 
 // File content
@@ -1074,7 +1074,7 @@ class UtilServer
     {
         if (!UtilServer.execApplicationOnServer())
         {
-            console.log("UtilServer.initDebugFile Do nothing. Not running on the server");
+            // console.log("UtilServer.initDebugFile Do nothing. Not running on the server");
 
             return;
         }
@@ -1086,7 +1086,7 @@ class UtilServer
 
         if (session_debug_value != null || session_debug_value == util_server_value)
         {
-            console.log("UtilServer.initDebugFile Do nothing. Debug already initialized for this session");
+            // console.log("UtilServer.initDebugFile Do nothing. Debug already initialized for this session");
 
             return;
         }
@@ -1149,7 +1149,7 @@ class UtilServer
     {
         if (!UtilServer.execApplicationOnServer())
         {
-            console.log("UtilServer.appendDebugFile Do nothing. Not running on the server");
+            // console.log("UtilServer.appendDebugFile Do nothing. Not running on the server");
 
             return;
         }
