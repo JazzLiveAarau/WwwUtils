@@ -1,5 +1,5 @@
 // File: UtilSearch.js
-// Date: 2023-12-06
+// Date: 2026-12-28
 // Author: Gunnar Lidén
 
 // File content
@@ -32,6 +32,58 @@ class UtilSearch
         return ret_fulfilled;
 
     } // searchCriterionFulfilled
+
+    // Returns an array of booleans indicating if each search word is found in the search text
+    static searchWordsCriterionFulfilled(i_search_text, i_search_words_array, i_search_bool_array)
+    {
+        var ret_search_bool_array = i_search_bool_array;
+
+        if (null == i_search_bool_array || null == i_search_words_array)
+        {
+            alert("Search boolean array or search words array is null");
+
+            return ret_search_bool_array;
+        }
+
+        if (i_search_bool_array.length != i_search_words_array.length)
+        {
+            alert("Search boolean array length does not match search words array length");
+
+            return ret_search_bool_array;
+        }
+
+        var n_words = i_search_words_array.length;
+
+        for (var index_word=0; index_word < n_words; index_word++)
+        {
+            var current_word = i_search_words_array[index_word];
+
+            if (UtilSearch.stringContainsSearchString(current_word, i_search_text))
+            {   
+                ret_search_bool_array[index_word] = true;
+            }
+
+        } // index_word
+
+        return ret_search_bool_array;
+
+    } // searchWordsCriterionFulfilled
+
+    // Returns true if all elements in the search boolean array are true, otherwise false
+    // All search words existed in the search text (e.g. in a Guestbook record)
+    static andConditionFullfilled(i_search_bool_array)
+    {
+        for (var index_bool = 0; index_bool < i_search_bool_array.length; index_bool++)
+        {
+            if (!i_search_bool_array[index_bool])
+            {
+                return false;
+            }
+        }
+
+        return true;
+        
+    } // andConditionFullfilled
 
     // Returns false for an unvalid search string
     static checkSearchString(i_search_str)
